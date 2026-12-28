@@ -1,0 +1,1 @@
+{"name": "Son Sağ Qalan", "short_name": "Son Sağ Qalan", "lang": "az", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#10130f", "theme_color": "#10130f", "icons": [{"src": "ic192.png", "sizes": "192x192", "type": "image/png"}, {"src": "ic512.png", "sizes": "512x512", "type": "image/png"}]}

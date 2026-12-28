@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "az.sonsagqalan",
+   "sha256_cert_fingerprints": [
+    "4B:EF:0E:5E:6A:6A:5D:02:15:16:A1:67:14:57:E5:CF:B4:B5:10:D9:B3:F6:03:62:AB:80:19:30:62:DA:40:E8"
+   ]
+  }
+ }
+]
