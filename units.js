@@ -58,7 +58,7 @@ class Rig{constructor(fit){const r=this.root=new THREE.Group,m=this.model=THREE.
   const g=this.gun;g.position.set(tC.x+sy*cp*fw-cy*-rt*1,tC.y+up+sn*fw,tC.z+cy*cp*fw+sy*-rt*1);g.rotation.order='YXZ';g.rotation.set(-u.pitch+L*.55+(u.rel>0?.5:0)-this.kick*.05,u.yaw+L*.75,(u.rel>0?.35:0)+lk*.3);g.updateMatrixWorld();
   if(ik){tP.set(-cy*.45,-1,sy*.45);limb(B.RightArm,B.RightForeArm,B.RightHand,tD.set(0,-.045,-.035).applyMatrix4(g.matrixWorld),tP);tP.set(cy*.5,-1,-sy*.5);const lz={tap:.0,smg:.22,ar:.33,tuf:.34,snp:.34,rev:0,ak:.35,lmg:.3,dmr:.36,rpg:.22}[this.gk],rl=u.rel>0?Math.abs(Math.sin(u.rel*4))*.16:0;limb(B.LeftArm,B.LeftForeArm,B.LeftHand,tD.set(pi?.035:.012,pi?-.055:-.03-rl,lz-rl*.8).applyMatrix4(g.matrixWorld),tP)}}
  muzzle(o){return o.set(0,.05,WEAP[this.gk].len*.86).applyMatrix4(this.gun.matrixWorld)}
- show(v){this.root.visible=v;if(this.gun)this.gun.visible=v}
+ show(v){v=!!v;/* three.js yalnız false-u gizli sayır, 0-ı yox */this.root.visible=v;if(this.gun)this.gun.visible=v}
  drop(){this.root.parent?.remove(this.root);this.gun?.parent?.remove(this.gun);this.sk.forEach(s=>s.skeleton.dispose?.())}}
 const fT=[new V3,new V3],fQ=[new THREE.Quaternion,new THREE.Quaternion];const tA=new V3,tB=new V3,tC=new V3,tD=new V3,tE=new V3,tF=new V3,tG=new V3,tP=new V3,axis=new V3,qA=new THREE.Quaternion,qB=new THREE.Quaternion,qC=new THREE.Quaternion;
 const applyW=(bone,dq)=>{bone.getWorldQuaternion(qB);bone.parent.getWorldQuaternion(qC).invert();bone.quaternion.copy(qC.multiply(dq).multiply(qB));bone.updateMatrixWorld(true)};
