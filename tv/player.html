@@ -4,15 +4,15 @@
 <body><div id="p"></div>
 <script>
 // Official YouTube embedded player. The TV app calls toggle(), play(), pause(), seek(s) and reads document.title.
-var id=(location.search.match(/[?&]v=([\w-]{11})(?:&|$)/)||[])[1],key='pos-'+id,pl,ready=false;
+var id=(location.search.match(/[?&]v=([\w-]{11})(?:&|$)/)||[])[1],key='pos-'+id,preview=/[?&]preview=1/.test(location.search),pl,ready=false;
 function state(s){document.title='KV:'+s}
 function load(){try{return +localStorage.getItem(key)||0}catch(e){return 0}}
-function save(t){try{t?localStorage.setItem(key,Math.floor(t)):localStorage.removeItem(key)}catch(e){}}
+function save(t){if(!preview)try{t?localStorage.setItem(key,Math.floor(t)):localStorage.removeItem(key)}catch(e){}}
 function toggle(){if(ready)pl.getPlayerState()===1?pl.pauseVideo():pl.playVideo()}
 function play(){if(ready)pl.playVideo()}
 function pause(){if(ready)pl.pauseVideo()}
 function seek(s){if(ready)pl.seekTo(Math.max(0,pl.getCurrentTime()+s),true)}
-function onYouTubeIframeAPIReady(){pl=new YT.Player('p',{videoId:id,playerVars:{autoplay:1,controls:1,rel:0,fs:0,playsinline:1,hl:'ru',start:load(),origin:location.origin},events:{
+function onYouTubeIframeAPIReady(){pl=new YT.Player('p',{videoId:id,playerVars:{autoplay:1,controls:preview?0:1,mute:preview?1:0,rel:0,fs:0,playsinline:1,hl:'ru',start:preview?120:load(),origin:location.origin},events:{
  onReady:function(){ready=true;state('READY');pl.playVideo()},
  onStateChange:function(e){if(e.data===1)state('PLAYING');if(e.data===2)state('PAUSED');if(e.data===0){save(0);state('END')}},
  onError:function(e){state('ERROR '+e.data)}}})}
