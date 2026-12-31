@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Киновечер</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#p{position:absolute;inset:0;width:100%;height:100%;border:0}</style></head>
+<body><div id="p"></div>
+<script>
+// Official YouTube embedded player. The TV app calls toggle(), play(), pause(), seek(s) and reads document.title.
+var id=(location.search.match(/[?&]v=([\w-]{11})(?:&|$)/)||[])[1],key='pos-'+id,pl,ready=false;
+function state(s){document.title='KV:'+s}
+function load(){try{return +localStorage.getItem(key)||0}catch(e){return 0}}
+function save(t){try{t?localStorage.setItem(key,Math.floor(t)):localStorage.removeItem(key)}catch(e){}}
+function toggle(){if(ready)pl.getPlayerState()===1?pl.pauseVideo():pl.playVideo()}
+function play(){if(ready)pl.playVideo()}
+function pause(){if(ready)pl.pauseVideo()}
+function seek(s){if(ready)pl.seekTo(Math.max(0,pl.getCurrentTime()+s),true)}
+function onYouTubeIframeAPIReady(){pl=new YT.Player('p',{videoId:id,playerVars:{autoplay:1,controls:1,rel:0,fs:0,playsinline:1,hl:'ru',start:load(),origin:location.origin},events:{
+ onReady:function(){ready=true;state('READY');pl.playVideo()},
+ onStateChange:function(e){if(e.data===1)state('PLAYING');if(e.data===2)state('PAUSED');if(e.data===0){save(0);state('END')}},
+ onError:function(e){state('ERROR '+e.data)}}})}
+setInterval(function(){if(ready&&pl.getPlayerState()===1){var t=pl.getCurrentTime();if(t>30)save(t)}},5000);
+if(id){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){state('ERROR net')};document.head.appendChild(s)}else state('ERROR id');
+</script></body></html>
